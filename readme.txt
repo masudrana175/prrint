@@ -4,7 +4,7 @@ Tags: woocommerce, photo prints, print shop, image upload, product designer, pho
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.2
-Stable tag: 1.43.2
+Stable tag: 1.44.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,15 @@ in gets a permanent library instead, viewable in My Account.
 This version targets simple products; sizes/papers replace variations.
 
 == Changelog ==
+
+= 1.44.0 =
+* Sales tax set up the way ColorPlak asked: approved framers with a
+  seller's permit / resale number on file buy tax-free (the number is
+  saved on the order with a note); everyone else is taxed normally.
+  Shipping (box rates and freight quotes) is never taxed.
+* Cart and checkout show "We ship within the United States. For Canadian
+  orders, please contact us at 951-302-4600 or Printing@colorplak.com."
+  under the shipping options (filter: prrint_shipping_area_note).
 
 = 1.43.2 =
 * Fix: after updating, carts that already existed could keep showing the

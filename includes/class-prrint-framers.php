@@ -37,6 +37,41 @@ class Prrint_Framers {
 		add_action( 'edit_user_profile_update', array( __CLASS__, 'save_profile_fields' ) );
 		add_filter( 'manage_users_columns', array( __CLASS__, 'users_column' ) );
 		add_filter( 'manage_users_custom_column', array( __CLASS__, 'users_column_value' ), 10, 3 );
+
+		add_action( 'woocommerce_before_calculate_totals', array( __CLASS__, 'apply_tax_exemption' ), 5 );
+		add_action( 'woocommerce_checkout_update_order_review', array( __CLASS__, 'apply_tax_exemption' ) );
+		add_action( 'woocommerce_checkout_create_order', array( __CLASS__, 'record_tax_exemption' ) );
+	}
+
+	/* --------------------------------------------------------------------
+	 * Tax exemption: approved framers with a resale number on file buy
+	 * without sales tax (they resell). Without a number they pay tax.
+	 * ------------------------------------------------------------------ */
+
+	/** The resale number that makes the current customer tax-exempt, or ''. */
+	public static function exempt_resale_number( $user_id = 0 ) {
+		$user_id = $user_id ? (int) $user_id : get_current_user_id();
+		if ( ! $user_id || ! self::is_approved( $user_id ) ) {
+			return '';
+		}
+		return trim( (string) get_user_meta( $user_id, '_prrint_framer_resale', true ) );
+	}
+
+	public static function apply_tax_exemption() {
+		if ( function_exists( 'WC' ) && WC()->customer && '' !== self::exempt_resale_number() ) {
+			WC()->customer->set_is_vat_exempt( true );
+		}
+	}
+
+	/** Keeps the resale number on the order, for the tax records. */
+	public static function record_tax_exemption( $order ) {
+		$number = self::exempt_resale_number( $order->get_customer_id() );
+		if ( '' === $number ) {
+			return;
+		}
+		$order->update_meta_data( '_prrint_resale_number', $number );
+		/* translators: %s: seller's permit / resale number */
+		$order->add_order_note( sprintf( __( 'Sales tax not charged: approved framer, resale number %s.', 'prrint' ), $number ) );
 	}
 
 	/* --------------------------------------------------------------------

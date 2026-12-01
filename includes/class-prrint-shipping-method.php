@@ -98,6 +98,7 @@ class Prrint_Shipping_Method extends WC_Shipping_Method {
 			'id'        => $this->get_rate_id(),
 			'label'     => $rate['label'],
 			'cost'      => $rate['cost'],
+			'taxes'     => false, // ColorPlak taxes the prints only, never shipping.
 			'package'   => $package,
 			'meta_data' => $meta,
 		) );

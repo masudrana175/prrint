@@ -42,6 +42,8 @@ class Prrint_Shipping {
 		add_action( 'woocommerce_cart_totals_before_order_total', array( __CLASS__, 'cart_estimate_row' ) );
 		add_action( 'admin_post_' . self::SETUP_ACTION, array( __CLASS__, 'handle_setup' ) );
 		add_action( 'init', array( __CLASS__, 'flush_rates_after_update' ) );
+		add_action( 'woocommerce_cart_totals_after_shipping', array( __CLASS__, 'shipping_area_note' ) );
+		add_action( 'woocommerce_review_order_after_shipping', array( __CLASS__, 'shipping_area_note' ) );
 
 		if ( defined( 'WP_CLI' ) && WP_CLI && class_exists( 'WP_CLI' ) ) {
 			WP_CLI::add_command( 'prrint shipping-test', array( __CLASS__, 'cli_test' ) );
@@ -436,6 +438,27 @@ class Prrint_Shipping {
 			<?php self::call_button( $contact ); ?>
 		</div>
 		<?php
+	}
+
+	/**
+	 * "We ship within the United States" with how to order from elsewhere
+	 * (ColorPlak handles Canadian orders by phone/email), under the shipping
+	 * options in the cart and at checkout.
+	 */
+	public static function shipping_area_note() {
+		if ( ! WC()->cart || ! WC()->cart->needs_shipping() ) {
+			return;
+		}
+		$contact = self::quote_contact();
+		$note    = apply_filters(
+			'prrint_shipping_area_note',
+			/* translators: 1: phone, 2: email */
+			sprintf( __( 'We ship within the United States. For Canadian orders, please contact us at %1$s or %2$s.', 'prrint' ), $contact['phone'], $contact['email'] )
+		);
+		if ( '' === (string) $note ) {
+			return;
+		}
+		printf( '<tr class="prrint-shipping-area-note"><td colspan="2"><small>%s</small></td></tr>', esc_html( $note ) );
 	}
 
 	/** Who customers contact about freight. */
