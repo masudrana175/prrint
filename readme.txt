@@ -4,7 +4,7 @@ Tags: woocommerce, photo prints, print shop, image upload, product designer, pho
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.2
-Stable tag: 1.44.0
+Stable tag: 1.44.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,14 @@ in gets a permanent library instead, viewable in My Account.
 This version targets simple products; sizes/papers replace variations.
 
 == Changelog ==
+
+= 1.44.1 =
+* The studio's own product page (e.g. "Custom Design", reached from the
+  product link in the cart) now forwards to the studio page, keeping any
+  choices in the link, instead of showing the studio squeezed into the
+  product summary column.
+* On any other product with Print Studio enabled, the studio moves below
+  the product summary and uses the full page width.
 
 = 1.44.0 =
 * Sales tax set up the way ColorPlak asked: approved framers with a

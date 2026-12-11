@@ -141,6 +141,15 @@
 		if (defQty) { defQty.style.display = 'none'; }
 		if (defBtn) { defBtn.style.display = 'none'; }
 		cartForm.addEventListener('submit', function (e) { e.preventDefault(); });
+
+		// On a product page the studio starts inside the add-to-cart form, in
+		// the narrow summary column beside the gallery. It needs the full
+		// width, so it moves to just below the summary.
+		var summary = root.closest('.summary, .entry-summary');
+		if (summary && summary.parentNode) {
+			summary.parentNode.insertBefore(root, summary.nextSibling);
+			root.classList.add('prrint-studio-full');
+		}
 	}
 
 	/* ----------------------------------------------------------- state */

@@ -20,6 +20,36 @@ class Prrint_Frontend {
 		add_action( 'woocommerce_before_add_to_cart_button', array( __CLASS__, 'render_studio' ) );
 		add_filter( 'body_class', array( __CLASS__, 'body_class' ) );
 		add_shortcode( 'prrint_studio', array( __CLASS__, 'shortcode' ) );
+		add_action( 'template_redirect', array( __CLASS__, 'redirect_studio_product' ) );
+	}
+
+	/**
+	 * The product behind the studio page ("Custom Design") only exists to
+	 * process orders, but customers still reach its own page, e.g. from the
+	 * product link in the cart, where the studio would sit squeezed into the
+	 * product summary column. Send them to the studio page instead, keeping
+	 * the query (?size=, ?customize=…).
+	 */
+	public static function redirect_studio_product() {
+		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+			return;
+		}
+		$studio = self::shortcode_product( array() );
+		if ( ! $studio || (int) get_queried_object_id() !== $studio->get_id() ) {
+			return;
+		}
+		$url = Prrint_Style_Products::studio_url();
+		if ( '' === $url ) {
+			return;
+		}
+		$args = array();
+		foreach ( wp_unslash( $_GET ) as $key => $value ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- forwarded as-is.
+			if ( is_scalar( $value ) ) {
+				$args[ sanitize_key( $key ) ] = rawurlencode( sanitize_text_field( (string) $value ) );
+			}
+		}
+		wp_safe_redirect( $args ? add_query_arg( $args, $url ) : $url, 302 );
+		exit;
 	}
 
 	protected static function current_enabled_product() {

@@ -105,6 +105,17 @@ body.prrint-modal-open {
 	overflow: hidden;
 }
 
+/* Studio moved below a product's summary: full width under the gallery and
+   summary, whether the theme lays them out with floats, flex or grid. */
+#prrint-studio.prrint-studio-full {
+	clear: both;
+	flex: 0 0 100%;
+	grid-column: 1 / -1;
+	width: 100%;
+	max-width: 100%;
+	margin-top: 32px;
+}
+
 /* ------------------------------------------------------------- dropzone */
 
 #prrint-studio .prrint-dropzone {
