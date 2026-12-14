@@ -13,6 +13,15 @@ class Prrint_Orders {
 		add_action( 'woocommerce_after_order_itemmeta', array( __CLASS__, 'item_buttons' ), 10, 2 );
 		add_action( 'add_meta_boxes', array( __CLASS__, 'metabox' ), 30 );
 		add_action( 'admin_post_prrint_zip', array( __CLASS__, 'download_zip' ) );
+		add_filter( 'woocommerce_hidden_order_itemmeta', array( __CLASS__, 'hide_internal_meta' ) );
+	}
+
+	/**
+	 * Keeps the plugin's internal item data (file paths, crop, design JSON)
+	 * out of the order screen; the print files are shown as buttons instead.
+	 */
+	public static function hide_internal_meta( $keys ) {
+		return array_merge( (array) $keys, array( '_prrint_source_file', '_prrint_print_file', '_prrint_preview', '_prrint_crop', '_prrint_design', '_prrint_reorder', '_prrint_framer_row' ) );
 	}
 
 	/**
