@@ -4,7 +4,7 @@ Tags: woocommerce, photo prints, print shop, image upload, product designer, pho
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.2
-Stable tag: 1.44.2
+Stable tag: 1.44.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,9 @@ in gets a permanent library instead, viewable in My Account.
 This version targets simple products; sizes/papers replace variations.
 
 == Changelog ==
+
+= 1.44.3 =
+* The studio product page (e.g. "Custom Design") now also redirects to Customize Your Image when the studio page names its product with [prrint_studio id="…"], not only when it is the product set in the settings.
 
 = 1.44.2 =
 * Order screen: the plugin's internal item data (file paths, crop and design data) is no longer listed under each print; the print files stay available as buttons.

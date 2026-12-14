@@ -439,6 +439,12 @@ class Prrint_Style_Products {
 	 * first published page holding [prrint_studio].
 	 */
 	public static function studio_url() {
+		$page_id = self::studio_page_id();
+		return $page_id ? get_permalink( $page_id ) : '';
+	}
+
+	/** The published page customers design on (the "Customize your image" target), or 0. */
+	public static function studio_page_id() {
 		$page_id = (int) prrint_settings()['studio_page_id'];
 		if ( ! $page_id || 'publish' !== get_post_status( $page_id ) ) {
 			$page_id = (int) get_option( 'prrint_sample_page' );
@@ -446,7 +452,7 @@ class Prrint_Style_Products {
 		if ( ! $page_id || 'publish' !== get_post_status( $page_id ) ) {
 			$page_id = self::find_studio_page();
 		}
-		return $page_id ? get_permalink( $page_id ) : '';
+		return (int) $page_id;
 	}
 
 	protected static function find_studio_page() {

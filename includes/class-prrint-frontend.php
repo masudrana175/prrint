@@ -34,8 +34,7 @@ class Prrint_Frontend {
 		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
 			return;
 		}
-		$studio = self::shortcode_product( array() );
-		if ( ! $studio || (int) get_queried_object_id() !== $studio->get_id() ) {
+		if ( ! in_array( (int) get_queried_object_id(), self::studio_product_ids(), true ) ) {
 			return;
 		}
 		$url = Prrint_Style_Products::studio_url();
@@ -50,6 +49,25 @@ class Prrint_Frontend {
 		}
 		wp_safe_redirect( $args ? add_query_arg( $args, $url ) : $url, 302 );
 		exit;
+	}
+
+	/**
+	 * Every product the studio can put in the cart: the configured or
+	 * auto-created default, plus any product the studio page names with
+	 * [prrint_studio id="…"] — that one is what cart items link back to.
+	 *
+	 * @return int[]
+	 */
+	protected static function studio_product_ids() {
+		$ids     = array( (int) prrint_settings()['studio_product_id'], (int) get_option( 'prrint_sample_product' ) );
+		$page_id = Prrint_Style_Products::studio_page_id();
+		$page    = $page_id ? get_post( $page_id ) : null;
+		if ( $page && preg_match_all( '/\[prrint_studio\b[^\]]*\bid\s*=\s*["\']?(\d+)/', $page->post_content, $m ) ) {
+			foreach ( $m[1] as $id ) {
+				$ids[] = (int) $id;
+			}
+		}
+		return array_values( array_filter( array_unique( $ids ) ) );
 	}
 
 	protected static function current_enabled_product() {
